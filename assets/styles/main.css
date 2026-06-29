@@ -1,0 +1,109 @@
+/**
+ * Main Stylesheet
+ * Ekino Site Theme
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #1f2937;
+    background: #f8fafc;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-header {
+    background: #fbfbfb;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.site-header__inner,
+.site-footer__inner {
+    width: min(1120px, 92%);
+    margin: 0 auto;
+}
+
+.site-header__inner {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.site-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.site-nav .menu {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    list-style: none;
+}
+
+.site-nav .menu a {
+    color: #374151;
+    font-weight: 500;
+}
+
+.site-nav .menu a:hover,
+.site-nav .menu a:focus-visible {
+    color: #0f766e;
+}
+
+.site-main {
+    width: min(1120px, 92%);
+    margin: 2rem auto;
+}
+
+.site-footer {
+    margin-top: 3rem;
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+}
+
+.site-footer__inner {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    color: #4b5563;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .site-header__inner {
+        min-height: 64px;
+        flex-wrap: wrap;
+        padding: 0.75rem 0;
+    }
+
+    .site-nav {
+        width: 100%;
+    }
+
+    .site-nav .menu {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+    }
+
+    .site-main {
+        margin: 1.5rem auto;
+    }
+}

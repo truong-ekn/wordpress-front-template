@@ -1,0 +1,29 @@
+{% extends "layouts/base.twig" %}
+
+{% block content %}
+    {% if posts %}
+        <div class="posts-list">
+            {% for post in posts %}
+                <article class="post-item">
+                    <h2 class="post-title">
+                        <a href="{{ post.link }}">{{ post.title }}</a>
+                    </h2>
+                    {% if post.thumbnail %}
+                        <div class="post-thumbnail">
+                            <img src="{{ post.thumbnail.src }}" alt="{{ post.title }}">
+                        </div>
+                    {% endif %}
+                    <div class="post-excerpt">
+                        {{ post.excerpt }}
+                    </div>
+                    <a href="{{ post.link }}" class="read-more">Read More</a>
+                </article>
+            {% endfor %}
+        </div>
+        {% if pagination %}
+            {{ pagination }}
+        {% endif %}
+    {% else %}
+        <p>No posts found.</p>
+    {% endif %}
+{% endblock %}
