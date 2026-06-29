@@ -5,7 +5,7 @@
  * 
  * Full width page template with no sidebar
  *
- * @package THEME_URI
+ * @package %THEME_URI_DASH%
  */
 
 declare(strict_types=1);

@@ -1,4 +1,4 @@
-# THEME_NAME - Complete Structure Guide
+# %THEME_URI_DASH% - Complete Structure Guide
 
 **A modern WordPress theme using Timber & Twig template**
 

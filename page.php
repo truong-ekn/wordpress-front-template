@@ -2,7 +2,7 @@
 /**
  * Page Template
  *
- * @package THEME_URI
+ * @package %THEME_URI_DASH%
  */
 
 declare(strict_types=1);
