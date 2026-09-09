@@ -1,4 +1,4 @@
-# %THEME_URI_DASH% - Complete Structure Guide
+# __theme_uri_dash__ - Complete Structure Guide
 
 **A modern WordPress theme using Timber & Twig template**
 

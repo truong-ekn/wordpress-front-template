@@ -1,26 +1,15 @@
+{% import 'macros/nav.twig' as nav %}
+
 {# Header Partial #}
 <header class="site-header">
     <div class="site-header__inner">
         <p class="site-title">
             <a href="{{ site.url }}">{{ site.name }}</a>
         </p>
-        {% if menu is defined and menu %}
+        {% if menus.primary is defined and menus.primary %}
             <nav class="site-nav" aria-label="{{ __('Primary navigation', 'ekinosite') }}">
                 <ul class="menu">
-                    {% for item in menu.items %}
-                        <li class="menu-item {{ item.classes|join(' ') }}">
-                            <a href="{{ item.url }}">{{ item.title }}</a>
-                            {% if item.children %}
-                                <ul class="sub-menu">
-                                    {% for child in item.children %}
-                                        <li class="menu-item {{ child.classes|join(' ') }}">
-                                            <a href="{{ child.url }}">{{ child.title }}</a>
-                                        </li>
-                                    {% endfor %}
-                                </ul>
-                            {% endif %}
-                        </li>
-                    {% endfor %}
+                    {{ nav.items(menus.primary.items) }}
                 </ul>
             </nav>
         {% endif %}

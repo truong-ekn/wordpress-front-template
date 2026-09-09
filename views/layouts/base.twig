@@ -10,7 +10,7 @@
     <body class="{{ body_class }}">
         {{ function('wp_body_open') }}
         {% block header %}
-            {% include 'partials/header.twig' with { menu: menu } %}
+            {% include 'partials/header.twig' %}
         {% endblock %}
         <main class="site-main">
             {% block content %}

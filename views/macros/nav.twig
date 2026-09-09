@@ -1,0 +1,10 @@
+{% macro items(items) %}
+    {% for item in items %}
+        <li class="menu-item {{ item.classes|join(' ') }}">
+            <a href="{{ item.url }}"{{ item.current ? ' aria-current="page"' : '' }}>{{ item.title }}</a>
+            {% if item.children %}
+                <ul class="sub-menu">{{ _self.items(item.children) }}</ul>
+            {% endif %}
+        </li>
+    {% endfor %}
+{% endmacro %}

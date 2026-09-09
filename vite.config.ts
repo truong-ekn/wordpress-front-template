@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import { resolve } from "path";
 import dotenv from "dotenv";
+import tailwindcss from "@tailwindcss/vite";
 
 dotenv.config();
 
@@ -10,6 +11,7 @@ export default ({ mode }: { mode: string }) => {
 
   return defineConfig({
     plugins: [
+      tailwindcss(),
       {
         name: "twig-reload",
         hotUpdate({ file, server }) {
@@ -19,7 +21,7 @@ export default ({ mode }: { mode: string }) => {
         },
       },
     ],
-    base: isProduction ? "/app/themes/%THEME_URI_DASH%/dist/" : "/",
+    base: isProduction ? "/app/themes/__theme_uri_dash__/dist/" : "/",
     build: {
       sourcemap: !isProduction,
       outDir: "dist",

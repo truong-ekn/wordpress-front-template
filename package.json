@@ -1,9 +1,9 @@
 {
-  "name": "%THEME_URI_DASH%",
+  "name": "__theme_uri_dash__",
   "version": "1.0.0",
   "private": "true",
   "keywords": [
-    "%THEME_URI_DASH%",
+    "__theme_uri_dash__",
     "ekino Vietnam",
     "wordpress",
     "custom-theme"
@@ -18,11 +18,13 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "@types/node": "^26.0.1",
-    "typescript": "^6.0.3",
-    "vite": "^8.1.0"
+    "@types/node": "^26.5.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2"
   },
   "dependencies": {
-    "dotenv": "^17.4.2"
+    "@tailwindcss/vite": "^4.3.3",
+    "dotenv": "^17.4.2",
+    "tailwindcss": "^4.3.3"
   }
 }

@@ -1,6 +1,15 @@
+{% import 'macros/nav.twig' as nav %}
+
 {# Footer Partial #}
 <footer class="site-footer">
     <div class="site-footer__inner">
+        {% if menus.footer is defined and menus.footer %}
+            <nav class="site-footer__nav" aria-label="{{ __('Footer navigation', 'ekinosite') }}">
+                <ul class="menu">
+                    {{ nav.items(menus.footer.items) }}
+                </ul>
+            </nav>
+        {% endif %}
         <p>&copy; {{ "now"|date("Y") }} {{ site.name }}. All rights reserved.</p>
     </div>
 </footer>

@@ -1,11 +1,15 @@
 <?php
 /**
- * %THEME_NAME% Functions
+ * __theme_name__ Functions
  *
- * @package %THEME_URI%
+ * @package __theme_uri__
  */
 
 declare(strict_types=1);
+
+require_once get_template_directory() . '/inc/menus.php';
+require_once get_template_directory() . '/inc/context.php';
+require_once get_template_directory() . '/inc/twig-extensions.php';
 
 // Load Composer dependencies from site root
 // ABSPATH points to /srv/app/web/, so we go up one level to /srv/app/
@@ -56,7 +60,7 @@ function get_asset_url(string $entry): ?string
 }
 
 // Enqueue scripts and styles
-function %THEME_URI%_scripts(): void
+function __theme_uri___scripts(): void
 {
     $IS_VITE_DEV = $_ENV['WP_ENV'] === 'development';
     $VITE_DEV_SERVER = 'http://localhost:3000';
@@ -69,12 +73,12 @@ function %THEME_URI%_scripts(): void
         echo '<script crossorigin type="module" src="' . esc_url($VITE_DEV_SERVER . '/@vite/client') . '"></script>';
         echo '<script crossorigin type="module" src="' . esc_url($VITE_DEV_SERVER . '/assets/ts/main.ts') . '"></script>';
 
-        wp_enqueue_style('%THEME_URI%-css', esc_url($VITE_DEV_SERVER . '/assets/styles/main.css'), [], null);
+        wp_enqueue_style('__theme_uri__-css', esc_url($VITE_DEV_SERVER . '/assets/styles/main.css'), [], null);
     } else {
        $css_entry = 'assets/styles/main.css';
         if (isset($manifest[$css_entry]['file'])) {
             wp_enqueue_style(
-                '%THEME_URI%-style',
+                '__theme_uri__-style',
                 $theme_uri . '/dist/' . $manifest[$css_entry]['file'],
                 [],
                 $theme_version
@@ -84,7 +88,7 @@ function %THEME_URI%_scripts(): void
         $ts_entry = 'assets/ts/main.ts';
         if (isset($manifest[$ts_entry]['file'])) {
             wp_enqueue_script(
-                '%THEME_URI%-script',
+                '__theme_uri__-script',
                 $theme_uri . '/dist/' . $manifest[$ts_entry]['file'],
                 [],
                 $theme_version,
@@ -94,4 +98,4 @@ function %THEME_URI%_scripts(): void
     }
 }
 
-add_action('wp_enqueue_scripts', '%THEME_URI%_scripts');
+add_action('wp_enqueue_scripts', '__theme_uri___scripts');

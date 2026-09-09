@@ -1,8 +1,8 @@
 /**
  * Main TypeScript
- * %THEME_NAME%
+ * __theme_name__
  *
- * @package %THEME_NAME%
+ * @package __theme_name__
  */
 
-console.log("%THEME_NAME% loaded");
+console.log("__theme_name__ loaded");

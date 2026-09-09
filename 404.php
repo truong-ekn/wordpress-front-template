@@ -2,7 +2,7 @@
 /**
  * 404 Error Page Template
  *
- * @package %THEME_URI_DASH%
+ * @package __theme_uri_dash__
  */
 
 declare(strict_types=1);
